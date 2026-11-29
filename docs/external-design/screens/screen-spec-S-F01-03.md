@@ -30,27 +30,26 @@
 **The user leaves this screen when:** they review the saved confirmation or navigate to another permitted EcoTrace workspace feature. UC-02 does not specify a separate post-save destination.
 
 ## 2. Mockup
-<img width="1440" height="1024" alt="image" src="img/S-F01-03%20%E2%80%94%20Default.png" />
+![S-F01-03 — Default](img/S-F01-03-default.png)
 
-**Default, numbered**
+**Numbered:** each number refers to the matching # in the element inventory in section 3. All five numbered UI states are shown directly below. The two modal surfaces are included after the screen states.
 
-<img width="1440" height="1024" alt="S-F01-03 — Default - numbered" src="img/S-F01-03%20%E2%80%94%20Default%20-%20numbered.png" />
+| Default — numbered | Empty — numbered |
+|---|---|
+| ![S-F01-03 — Default numbered](img/S-F01-03-default-numbered.png) | ![S-F01-03 — Change Justification numbered](img/S-F01-03-change-justification-required-numbered.png) |
 
-**Loading, numbered**
+| Loading — numbered | Validation Error — numbered |
+|---|---|
+| ![S-F01-03 — Loading numbered](img/S-F01-03-loading-validating-and-saving-numbered.png) | ![S-F01-03 — Validation Error numbered](img/S-F01-03-validation-error-numbered.png) |
 
-<img width="1440" height="1024" alt="S-F01-03 — Loading · Validating   Saving - numbered" src="img/S-F01-03%20%E2%80%94%20Loading%20%C2%B7%20Validating%20%26%20Saving%20-%20numbered.png" />
- 
-**Success, numbered**
+**Success — numbered**
 
-<img width="1440" height="1024" alt="S-F01-03 — Success · Version Saved - numbered" src="img/S-F01-03%20%E2%80%94%20Success%20%C2%B7%20Version%20Saved%20-%20numbered.png" />
+![S-F01-03 — Success numbered](img/S-F01-03-success-version-saved-numbered.png)
 
-**Error, numbered**
 
-<img width="1440" height="1024" alt="S-F01-03 — Validation Error - numbered" src="img/S-F01-03%20%E2%80%94%20Validation%20Error%20-%20numbered.png" />
+Numbered: each number is the # of the element inventory in section 3. Element 8 (Error banner) appears only in the error state, so it is numbered on the error image.
 
-**Change justification, numbered**
 
-<img width="1440" height="1024" alt="S-F01-03 — Change Justification Required - numbered" src="img/S-F01-03%20%E2%80%94%20Change%20Justification%20Required%20-%20numbered.png" />
 
 
 ## 3. Element inventory
