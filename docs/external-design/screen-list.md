@@ -25,6 +25,7 @@ Screen ID pattern: `S-<feature>-<nn>`. Shared screens use `S-F00-<nn>`.
 
 | Modal | Opened from screen | Purpose |
 |---|---|---|
+| M-F01-01 Download supplier delivery sample file | S-F01-02 | Let Procurement download `supplier-delivery-sample.csv`, a template containing the four FR-01-01 fields (supplier identity, raw material type, quantity and supplier-declared carbon data), to prepare supplier delivery data for upload. The modal is opened by the **Sample file** link (Element 15); it is an overlay, not a separate screen. |
 | M-F02-01 Share CBAM result | S-F02-01 | Create a shareable, access-controlled link to the current estimate (FR-02-13) |
 | M-F02-02 View assumptions | S-F02-01 | Show the full list of regulation version, price reference date and calculation method used (part of FR-02-09) |
 | M-F02-03 Confirm rule set activation | S-F02-03 | Confirm a permanent, system-wide change before FR-02-17 takes effect - activating replaces what every CBAM estimate uses going forward |
@@ -34,6 +35,7 @@ Screen ID pattern: `S-<feature>-<nn>`. Shared screens use `S-F00-<nn>`.
 
 | Candidate | Why it is not a screen |
 |---|---|
+| "M-F01-01 Download supplier delivery sample file" | Modal overlay opened from S-F01-02 by the Sample file link (Element 15); it is documented in the Modals and overlays table and does not receive a separate Screen ID. |
 | "Comparison loading state" | Loading state while fetching product profiles and calculating scores from the backend|
 | "Data entry validation errors" | Error state of S-F01-02 and S-F01-03 (FR-01-01, FR-01-02) |
 | "Batch carbon intensity calculation" | Runs in the background (FR-01-03); the result is shown on S-F01-04 |
