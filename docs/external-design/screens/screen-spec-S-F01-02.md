@@ -31,34 +31,34 @@
 
 ## 2. Mockup
 
-<img width="1440" height="1024" alt="image" src="img/S-F01-02%20%E2%80%94%20Default.png" />
+The images below are stored in the sibling `img/` directory. Because this Screen Spec is located in `docs/external-design/screens/`, use paths relative to this file (for example, `img/S-F01-02-default-numbered.png`).
 
-**Default, numbered**
+**Default — numbered**
 
-<img width="1440" height="1024" alt="S-F01-02 — Default - numbered" src="img/S-F01-02%20%E2%80%94%20Default%20-%20numbered.png" />
+![S-F01-02 Default — numbered](img/S-F01-02-default-numbered.png)
 
-**Loading, numbered**
+**Loading — numbered**
 
-<img width="1440" height="1024" alt="S-F01-02 — Loading · Submitting - numbered" src="img/S-F01-02%20%E2%80%94%20Loading%20%C2%B7%20Submitting%20-%20numbered.png" />
- 
-**Success, numbered**
+![S-F01-02 Loading — numbered](img/S-F01-02-loading-numbered.png)
 
-<img width="1440" height="1024" alt="S-F01-02 — Success - numbered" src="img/S-F01-02%20%E2%80%94%20Success%20-%20numbered.png" />
+**Validation Error — numbered**
 
-**Error, numbered**
+![S-F01-02 Validation Error — numbered](img/S-F01-02-validation-error-numbered.png)
 
-<img width="1440" height="1024" alt="S-F01-02 — Validation Error - numbered" src="img/S-F01-02%20%E2%80%94%20Validation%20Error%20-%20numbered.png" />
+**Save Failure — numbered**
 
-**Save failure, numbered**
+![S-F01-02 Save Failure — numbered](img/S-F01-02-save-failure-numbered.png)
 
-<img width="1440" height="1024" alt="S-F01-02 — Save Failure - numbered" src="img/S-F01-02%20%E2%80%94%20Save%20Failure%20-%20numbered.png" />
+**Success — numbered**
 
-**Additional Default-state controls and modal**
+![S-F01-02 Success — numbered](img/S-F01-02-success-numbered.png)
 
-- **Element 14 — Upload files:** secondary file-selection control alongside the primary submission action.
-- **Element 15 — Sample file:** link beside Upload files. Activating it opens the modal below.
-- **M-F01-01 Download supplier delivery sample file modal:** a modal overlay on S-F01-02. It displays the `supplier-delivery-sample.csv` template, its four FR-01-01 columns and the Download CSV template / Cancel actions. It is not a separate Screen ID and does not change the five primary states of S-F01-02.
-- The modal footer currently contains the note “Visual modal component — wire the actions in the application prototype.” This is a design annotation, not end-user content, and should be removed from the production UI.
+**M-F01-01 — Download supplier delivery sample file modal, numbered**
+
+![M-F01-01 Download supplier delivery sample file — numbered](img/M-F01-01-download-supplier-delivery-sample-file-numbered.png)
+
+The modal is opened from Element 15 (Sample file). It is an overlay on S-F01-02, not a separate Screen ID or a sixth primary screen state.
+The modal's unnumbered visual is also available at [M-F01-01 — Download supplier delivery sample file](img/M-F01-01-download-supplier-delivery-sample-file.png).
 
 ## 3. Element inventory
 
