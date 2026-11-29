@@ -15,7 +15,7 @@
 | Activity diagram | AD-UC-01 — submit delivery, validate required information, correct/resubmit when invalid, store the record, review success/failure outcome |
 | Sequence diagram | SD-UC-01 — submit supplier delivery; validate; store; return success or failure outcome |
 | Linked requirement | FR-01-01 (Must) |
-| Mockup / Figma plugin | [Five numbered state mockups in §2](#2-mockup) — Default, Loading / Submitting, Success, Validation Error and Save Failure. Figma plugin task: **EcoTrace — Build S-F01-02 States**; creates five editable state frames on page **02 — F-01 Supplier & Raw Material Carbon Data Entry**. The Default state also contains **Upload files** (Element 14) and **Sample file** (Element 15); Sample file opens the **Download sample file** modal (Elements 16–28), which is an overlay on S-F01-02, not a separate screen or one of the five primary states. |
+| Mockup / Figma plugin | Default, Loading / Submitting, Success, Validation Error and Save Failure. The Default state also contains Upload files and Sample file; Sample file opens the Download sample file modal, which is an overlay on S-F01-02, not a separate screen or one of the five primary states. |
 | Inputs | Supplier identity; raw material type; quantity; supplier-declared carbon data |
 | Important limitation | Exact validation rules, quantity/carbon units, supplier lookup method, and post-save-failure input retention are not defined in the current source documents. |
 
@@ -31,34 +31,33 @@
 
 ## 2. Mockup
 
-The images below are stored in the sibling `img/` directory. Because this Screen Spec is located in `docs/external-design/screens/`, use paths relative to this file (for example, `img/S-F01-02-default-numbered.png`).
+![S-F01-02 — Default](img/S-F01-02-default.png)
 
-**Default — numbered**
+**Numbered:** each number refers to the matching # in the element inventory in section 3. All five numbered UI states are shown directly below. The two modal surfaces are included after the screen states.
 
-![S-F01-02 Default — numbered](img/S-F01-02-default-numbered.png)
+| Default — numbered | Empty — numbered |
+|---|---|
+| ![S-F01-02 — Default numbered](img/S-F01-02-default-numbered.png) | ![S-F01-02 — Save failure numbered](img/S-F01-02-save-failure-numbered.png) |
 
-**Loading — numbered**
-
-![S-F01-02 Loading — numbered](img/S-F01-02-loading-numbered.png)
-
-**Validation Error — numbered**
-
-![S-F01-02 Validation Error — numbered](img/S-F01-02-validation-error-numbered.png)
-
-**Save Failure — numbered**
-
-![S-F01-02 Save Failure — numbered](img/S-F01-02-save-failure-numbered.png)
+| Loading — numbered | Validation Error — numbered |
+|---|---|
+| ![S-F01-02 — Loading numbered](img/S-F01-02-loading-numbered.png) | ![S-F01-02 — Validation Error numbered](img/S-F01-02-validation-error-numbered.png) |
 
 **Success — numbered**
+![S-F01-02 — Success numbered](img/S-F01-02-success-numbered.png)
 
-![S-F01-02 Success — numbered](img/S-F01-02-success-numbered.png)
+**Modal surfaces — numbered:** each number refers to the matching modal-related element in the element inventory in section 3.
 
-**M-F01-01 — Download supplier delivery sample file modal, numbered**
+**M-F01-01 – Download supplier delivery sample file**
+![M-F01-01 — Download supplier delivery sample file](img/M-F01-01-download-supplier-delivery-sample-file-numbered.png) 
 
-![M-F01-01 Download supplier delivery sample file — numbered](img/M-F01-01-download-supplier-delivery-sample-file-numbered.png)
 
-The modal is opened from Element 15 (Sample file). It is an overlay on S-F01-02, not a separate Screen ID or a sixth primary screen state.
-The modal's unnumbered visual is also available at [M-F01-01 — Download supplier delivery sample file](img/M-F01-01-download-supplier-delivery-sample-file.png).
+**Additional Default-state controls and modal**
+
+- **Element 14 — Upload files:** secondary file-selection control alongside the primary submission action.
+- **Element 15 — Sample file:** link beside Upload files. Activating it opens the modal below.
+- **Download sample file modal:** a modal overlay on S-F01-02. It displays the `supplier-delivery-sample.csv` template, its four FR-01-01 columns and the Download CSV template / Cancel actions. It is not a separate Screen ID and does not change the five primary states of S-F01-02.
+- The modal footer currently contains the note “Visual modal component — wire the actions in the application prototype.” This is a design annotation, not end-user content, and should be removed from the production UI.
 
 ## 3. Element inventory
 
@@ -78,24 +77,19 @@ The modal's unnumbered visual is also available at [M-F01-01 — Download suppli
 | 12 | Captured data summary | Read-only summary | The four submitted values | Success state | Show values returned / confirmed by the saved record. If actual values are not available in the response contract, do not fabricate them. |
 | 13 | Submission flow | Read-only process-flow panel / ordered stepper | Three stages from UC-01: (1) Validate delivery information — Supplier carbon API; (2) Store supplier/raw-material carbon record — EcoTrace carbon data store; (3) Return submission outcome — submission result sent to the Supplier carbon entry form / Procurement Department (SD-UC-01, AD-UC-01, FR-01-01) | Yes — informational flow panel remains visible on the screen | Show the three stages in order. Storage is attempted only when the submitted information passes validation. If validation fails, return validation errors and request correction; the user may correct and resubmit, and the storage stage is not reached for that failed attempt. If storage succeeds, return the successful-submission confirmation; if storage fails, return the unsuccessful outcome (**Submission not saved**) and do not imply that a record was saved. The panel is explanatory, not an interactive control or a record-status indicator. Do not imply automatic retry after a save failure. |
 | 14 | Upload files | Secondary button / file-input trigger | A supplier-delivery data file selected by Procurement | Proposed UI addition; confirm scope | Opens the system file picker so the user can choose a file. Accepted formats, file-size limits, parsing rules, row-level validation, duplicate handling, partial-import behaviour and upload outcome are not specified by FR-01-01; do not imply that a selected file has been validated or saved until those behaviours are defined. |
-| 15 | Sample file | Text link | Downloadable CSV template named `supplier-delivery-sample.csv` | Yes — helper action in the current design | Opens the **Download sample file** modal (Elements 16–28). It does not download the file directly. |
-| 16 | Modal backdrop / overlay | Modal overlay | Dims the S-F01-02 screen while the sample-file dialog is open | Conditional | Blocks visual focus on the underlying screen. Clicking the backdrop to dismiss the modal is not specified; do not assume this behaviour. |
-| 17 | M-F01-01 Download supplier delivery sample file dialog | Modal container | Dialog containing the file card, template-column mapping, guidance note and actions | Conditional | Opens when Element 15 is activated. Remains part of S-F01-02; it is not a separate screen or Screen ID. |
-| 18 | Modal title | Dialog heading | “Download sample file” | Conditional | Identifies the purpose of the dialog. |
-| 19 | Modal description | Supporting text | “Use this template to prepare supplier delivery data for upload.” | Conditional | Explains how the sample template is intended to be used. |
-| 20 | Close modal | Icon button | Close (X) icon in the top-right corner of the dialog | Conditional | Closes the dialog without downloading the template. |
-| 21 | CSV template file card | File information card | CSV icon; `supplier-delivery-sample.csv`; metadata “CSV template · 4 columns · Opens in Excel”; CSV format label | Conditional | Identifies the file offered by the modal. The card is informational; the explicit download action is Element 27. |
-| 22 | Template columns heading | Section heading | “Template columns” | Conditional | Introduces the CSV-to-form-field mapping. |
-| 23 | Template columns description | Supporting text | “The four required data groups in FR-01-01” | Conditional | Connects the template schema to the four data groups in the requirement. |
-| 24 | CSV column mapping table | Data table | Two columns — “CSV column” and “Required field” — with four rows: `supplier_identity` → Supplier identity; `raw_material_type` → Raw material type; `quantity` → Quantity; `supplier_declared_carbon_data` → Supplier-declared carbon data | Conditional | Contains exactly the four FR-01-01 data groups. Do not add unit, date, supplier code or other columns unless approved in the data contract. |
-| 25 | Template guidance banner | Informational banner | “The template contains only the four FR-01-01 fields. Enter values as supplied; units and detailed validation rules are not prescribed here.” | Conditional | Clarifies the scope of the template; it must not imply unapproved unit or validation rules. |
-| 26 | Cancel | Secondary button | “Cancel” | Conditional | Closes the modal without downloading the CSV template. |
-| 27 | Download CSV template | Primary button | “Download CSV template” | Conditional | Initiates download of `supplier-delivery-sample.csv`. The downloaded CSV columns must match Element 24. |
-| 28 | Prototype-only note | Design annotation | “Visual modal component — wire the actions in the application prototype.” | Prototype-only; not end-user UI | Keep as a Figma/design annotation only, or remove it before production. Do not render this instruction to Procurement users. |
+| 15 | Sample file | Text link | Downloadable CSV template named `supplier-delivery-sample.csv` | Yes — helper action in the current design | Opens the **Download sample file** modal. It does not download the file directly. |
+| 16 | Download sample file dialog | Modal container | Dialog containing the file card, template-column mapping, guidance note and actions | Conditional | Opens when Element 15 is activated. Remains part of S-F01-02; it is not a separate screen or Screen ID. |
+| 17 | Modal title | Dialog heading | “Download sample file” | Conditional | Identifies the purpose of the dialog. |
+| 18 | Modal description | Supporting text | “Use this template to prepare supplier delivery data for upload.” | Conditional | Explains how the sample template is intended to be used. |
+| 19 | Close modal | Icon button | Close (X) icon in the top-right corner of the dialog | Conditional | Closes the dialog without downloading the template. |
+| 20 | CSV template file card | File information card | CSV icon; `supplier-delivery-sample.csv`; metadata “CSV template · 4 columns · Opens in Excel”; CSV format label | Conditional | Identifies the file offered by the modal. The card is informational; the explicit download action is Element 27. |
+| 21 | Template columns heading | Section heading | “Template columns” | Conditional | Introduces the CSV-to-form-field mapping. |
+| 22 | Template columns description | Supporting text | “The four required data groups in FR-01-01” | Conditional | Connects the template schema to the four data groups in the requirement. |
+| 23 | CSV column mapping table | Data table | Two columns — “CSV column” and “Required field” — with four rows: `supplier_identity` → Supplier identity; `raw_material_type` → Raw material type; `quantity` → Quantity; `supplier_declared_carbon_data` → Supplier-declared carbon data | Conditional | Contains exactly the four FR-01-01 data groups. Do not add unit, date, supplier code or other columns unless approved in the data contract. |
+| 24 | Cancel | Secondary button | “Cancel” | Conditional | Closes the modal without downloading the CSV template. |
+| 25 | Download CSV template | Primary button | “Download CSV template” | Conditional | Initiates download of `supplier-delivery-sample.csv`. The downloaded CSV columns must match Element 23. |
 
 ## 4. States
-
-**Modal ID:** M-F01-01 — Download supplier delivery sample file. This overlay is opened from Element 15 (Sample file) and contains Elements 16–28; it is not a separate screen or a sixth primary state.
 
 The five states below map to the initial form and the outcomes described by SD-UC-01 / AD-UC-01. Loading is a transient presentation state between the user submission and the system outcome.
 
@@ -107,7 +101,7 @@ The five states below map to the initial form and the outcomes described by SD-U
 | **4. Save Failure — Submission not saved** | Error banner: **Submission not saved.** Supporting text: **EcoTrace could not store this supplier delivery record. No record was saved.** The screen does not show a successful confirmation. | Information passed validation, but storage returned a failure outcome. | SD-UC-01 save-failure alternative; AD-UC-01 decision d2 [no]. AD-UC-01 ends after the unsuccessful outcome and does not specify a save-failure retry. Whether the entered values remain on screen is an open question. |
 | **5. Success — Submission saved** | Success banner: **Supplier delivery submitted successfully.** A read-only confirmation area summarises Supplier identity, Raw material type, Quantity and Supplier-declared carbon data using the values from the successful submission. | The data store confirms that the record was stored successfully. | SD-UC-01 save-success alternative; AD-UC-01 decision d2 [yes], followed by confirmation and Procurement review. The confirmation wording is a team-confirmed outcome, not a separate SHALL sentence in W1. |
 
-**Modal note:** Opening Element 15 displays Elements 16–28 as an overlay while the underlying screen remains in the Default state. The modal is not a sixth primary screen state and does not introduce a new Screen ID.
+**Modal note:** Opening Element 15 displays Elements 16–25 as an overlay while the underlying screen remains in the Default state. The modal is not a sixth primary screen state and does not introduce a new Screen ID.
 
 ## 5. Interactions and navigation
 
@@ -122,11 +116,11 @@ The five states below map to the initial form and the outcomes described by SD-U
 | 7 | Save-failure outcome | Reviews unsuccessful submission outcome | System indicates that the record was not saved. No retry action is defined in AD-UC-01. | Stays on S-F01-02 / user navigates away |
 | 8 | Success confirmation | Reviews successful submission outcome | System confirms that the record was stored. | Stays on S-F01-02 / user navigates away |
 | 9 | Global navigation | Selects another permitted feature | Opens the selected EcoTrace destination subject to authorization. | Target screen outside UC-01 |
-| 10 | Upload files (Element 14) | Clicks | Opens the system file picker. Subsequent upload parsing, validation and save behaviour remain undefined pending confirmation of the upload requirement. | Stays on S-F01-02 |
-| 11 | Sample file (Element 15) | Clicks | Opens the M-F01-01 Download supplier delivery sample file modal (Elements 16–28) over the current screen. | Modal overlay on S-F01-02 |
-| 12 | Close modal (Element 20) | Clicks X | Closes the modal and returns to the underlying S-F01-02 Default state without downloading. | Stays on S-F01-02 |
-| 13 | Cancel (Element 26) | Clicks | Closes the modal without downloading the template. | Stays on S-F01-02 |
-| 14 | Download CSV template (Element 27) | Clicks | Downloads `supplier-delivery-sample.csv`, containing the four columns listed in Element 24. | Stays on S-F01-02 |
+| 10 | Upload files | Clicks | Opens the system file picker. Subsequent upload parsing, validation and save behaviour remain undefined pending confirmation of the upload requirement. | Stays on S-F01-02 |
+| 11 | Sample file | Clicks | Opens the Download sample file modal (Elements 16–28) over the current screen. | Modal overlay on S-F01-02 |
+| 12 | Close modal  | Clicks X | Closes the modal and returns to the underlying S-F01-02 Default state without downloading. | Stays on S-F01-02 |
+| 13 | Cancel | Clicks | Closes the modal without downloading the template. | Stays on S-F01-02 |
+| 14 | Download CSV template | Clicks | Downloads `supplier-delivery-sample.csv`, containing the four columns listed in Element 23. | Stays on S-F01-02 |
 
 ## 6. Screen-level rules
 
@@ -143,7 +137,7 @@ The five states below map to the initial form and the outcomes described by SD-U
 | SR-009 | Do not infer quantity units, carbon units, permitted ranges, decimal precision or raw-material code lists from the screen design. | Not specified in FR-01-01 / SD-UC-01 / AD-UC-01 |
 | SR-010 | Status and validation outcomes must be conveyed with text/icon as well as colour. | UI Conventions §5 |
 | SR-011 | The Sample file template contains only the four data groups defined by FR-01-01: supplier identity, raw material type, quantity and supplier-declared carbon data. | FR-01-01; current template design |
-| SR-012 | The M-F01-01 Download supplier delivery sample file modal is an overlay within S-F01-02, not a separate screen or additional primary screen state. | Current screen design |
+| SR-012 | The Download sample file modal is an overlay within S-F01-02, not a separate screen or additional primary screen state. | Current screen design |
 | SR-013 | The Upload files control is a proposed UI addition; allowed file types, size limits, parsing, validation and persistence behaviour must be defined before implementation is treated as covered by FR-01-01. | Current screen design; not specified in W1 FR-01-01 |
 
 ## 7. Linked requirements
