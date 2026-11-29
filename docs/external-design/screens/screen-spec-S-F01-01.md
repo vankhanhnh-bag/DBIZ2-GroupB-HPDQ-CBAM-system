@@ -29,30 +29,25 @@
 **The user leaves this screen when:** they navigate back to the EcoTrace workspace or continue to another feature using the shipment PCF. UC-04 itself does not specify a dedicated post-calculation destination.
 
 ## 2. Mockup
+![S-F01-01 — Default](img/S-F01-01-default.png)
 
-<img width="1440" height="1024" alt="image" src="img/S-F01-01%20%E2%80%94%20Default.png" />
+**Numbered:** each number refers to the matching # in the element inventory in section 3. All five numbered UI states are shown directly below. The two modal surfaces are included after the screen states.
+
+| Default — numbered | Empty — numbered |
+|---|---|
+| ![S-F01-01 — Default numbered](img/S-F01-01-default-numbered.png) | ![S-F01-01 — Missing Data numbered](img/S-F01-01-missing-required-data-numbered.png) |
+
+| Loading — numbered | Validation Error — numbered |
+|---|---|
+| ![S-F01-01 — Loading numbered](img/S-F01-01-loading-numbered.png) | ![S-F01-01 — Network Error numbered](img/S-F01-01-network-error-numbered.png) |
+
+**Success — numbered**
+
+![S-F01-01 — Success numbered](img/S-F01-01-success-calculated-numbered.png)
+
 
 Numbered: each number is the # of the element inventory in section 3. Element 8 (Error banner) appears only in the error state, so it is numbered on the error image.
 
-**Default, numbered**
-
-<img width="1440" height="1024" alt="S-F01-01 — Default - numbered" src="img/S-F01-01%20%E2%80%94%20Default%20-%20numbered.png" />
-
-**Loading, numbered**
-
-<img width="1440" height="1024" alt="S-F01-01 — Loading - numbered" src="img/S-F01-01%20%E2%80%94%20Loading%20-%20numbered.png" />
- 
-**Success, numbered**
-
-<img width="1440" height="1024" alt="S-F01-01 — Success · Calculated - numbered" src="img/S-F01-01%20%E2%80%94%20Success%20%C2%B7%20Calculated%20-%20numbered.png" />
-
-**Error, numbered**
-
-<img width="1440" height="1024" alt="S-F01-01 — Error - numbered" src="img/S-F01-01%20%E2%80%94%20Error%20-%20numbered.png" />
-
-**Missing data, numbered**
-
-<img width="1440" height="1024" alt="S-F01-01 — Missing required data - numbered" src="img/S-F01-01%20%E2%80%94%20Missing%20required%20data%20-%20numbered.png" />
 
 ## 3. Element inventory
 
