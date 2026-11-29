@@ -57,7 +57,7 @@
 
 - **Element 14 — Upload files:** secondary file-selection control alongside the primary submission action.
 - **Element 15 — Sample file:** link beside Upload files. Activating it opens the modal below.
-- **Download sample file modal:** a modal overlay on S-F01-02. It displays the `supplier-delivery-sample.csv` template, its four FR-01-01 columns and the Download CSV template / Cancel actions. It is not a separate Screen ID and does not change the five primary states of S-F01-02.
+- **M-F01-01 Download supplier delivery sample file modal:** a modal overlay on S-F01-02. It displays the `supplier-delivery-sample.csv` template, its four FR-01-01 columns and the Download CSV template / Cancel actions. It is not a separate Screen ID and does not change the five primary states of S-F01-02.
 - The modal footer currently contains the note “Visual modal component — wire the actions in the application prototype.” This is a design annotation, not end-user content, and should be removed from the production UI.
 
 ## 3. Element inventory
@@ -80,7 +80,7 @@
 | 14 | Upload files | Secondary button / file-input trigger | A supplier-delivery data file selected by Procurement | Proposed UI addition; confirm scope | Opens the system file picker so the user can choose a file. Accepted formats, file-size limits, parsing rules, row-level validation, duplicate handling, partial-import behaviour and upload outcome are not specified by FR-01-01; do not imply that a selected file has been validated or saved until those behaviours are defined. |
 | 15 | Sample file | Text link | Downloadable CSV template named `supplier-delivery-sample.csv` | Yes — helper action in the current design | Opens the **Download sample file** modal (Elements 16–28). It does not download the file directly. |
 | 16 | Modal backdrop / overlay | Modal overlay | Dims the S-F01-02 screen while the sample-file dialog is open | Conditional | Blocks visual focus on the underlying screen. Clicking the backdrop to dismiss the modal is not specified; do not assume this behaviour. |
-| 17 | Download sample file dialog | Modal container | Dialog containing the file card, template-column mapping, guidance note and actions | Conditional | Opens when Element 15 is activated. Remains part of S-F01-02; it is not a separate screen or Screen ID. |
+| 17 | M-F01-01 Download supplier delivery sample file dialog | Modal container | Dialog containing the file card, template-column mapping, guidance note and actions | Conditional | Opens when Element 15 is activated. Remains part of S-F01-02; it is not a separate screen or Screen ID. |
 | 18 | Modal title | Dialog heading | “Download sample file” | Conditional | Identifies the purpose of the dialog. |
 | 19 | Modal description | Supporting text | “Use this template to prepare supplier delivery data for upload.” | Conditional | Explains how the sample template is intended to be used. |
 | 20 | Close modal | Icon button | Close (X) icon in the top-right corner of the dialog | Conditional | Closes the dialog without downloading the template. |
@@ -94,6 +94,8 @@
 | 28 | Prototype-only note | Design annotation | “Visual modal component — wire the actions in the application prototype.” | Prototype-only; not end-user UI | Keep as a Figma/design annotation only, or remove it before production. Do not render this instruction to Procurement users. |
 
 ## 4. States
+
+**Modal ID:** M-F01-01 — Download supplier delivery sample file. This overlay is opened from Element 15 (Sample file) and contains Elements 16–28; it is not a separate screen or a sixth primary state.
 
 The five states below map to the initial form and the outcomes described by SD-UC-01 / AD-UC-01. Loading is a transient presentation state between the user submission and the system outcome.
 
@@ -121,7 +123,7 @@ The five states below map to the initial form and the outcomes described by SD-U
 | 8 | Success confirmation | Reviews successful submission outcome | System confirms that the record was stored. | Stays on S-F01-02 / user navigates away |
 | 9 | Global navigation | Selects another permitted feature | Opens the selected EcoTrace destination subject to authorization. | Target screen outside UC-01 |
 | 10 | Upload files (Element 14) | Clicks | Opens the system file picker. Subsequent upload parsing, validation and save behaviour remain undefined pending confirmation of the upload requirement. | Stays on S-F01-02 |
-| 11 | Sample file (Element 15) | Clicks | Opens the Download sample file modal (Elements 16–28) over the current screen. | Modal overlay on S-F01-02 |
+| 11 | Sample file (Element 15) | Clicks | Opens the M-F01-01 Download supplier delivery sample file modal (Elements 16–28) over the current screen. | Modal overlay on S-F01-02 |
 | 12 | Close modal (Element 20) | Clicks X | Closes the modal and returns to the underlying S-F01-02 Default state without downloading. | Stays on S-F01-02 |
 | 13 | Cancel (Element 26) | Clicks | Closes the modal without downloading the template. | Stays on S-F01-02 |
 | 14 | Download CSV template (Element 27) | Clicks | Downloads `supplier-delivery-sample.csv`, containing the four columns listed in Element 24. | Stays on S-F01-02 |
@@ -141,7 +143,7 @@ The five states below map to the initial form and the outcomes described by SD-U
 | SR-009 | Do not infer quantity units, carbon units, permitted ranges, decimal precision or raw-material code lists from the screen design. | Not specified in FR-01-01 / SD-UC-01 / AD-UC-01 |
 | SR-010 | Status and validation outcomes must be conveyed with text/icon as well as colour. | UI Conventions §5 |
 | SR-011 | The Sample file template contains only the four data groups defined by FR-01-01: supplier identity, raw material type, quantity and supplier-declared carbon data. | FR-01-01; current template design |
-| SR-012 | The Download sample file modal is an overlay within S-F01-02, not a separate screen or additional primary screen state. | Current screen design |
+| SR-012 | The M-F01-01 Download supplier delivery sample file modal is an overlay within S-F01-02, not a separate screen or additional primary screen state. | Current screen design |
 | SR-013 | The Upload files control is a proposed UI addition; allowed file types, size limits, parsing, validation and persistence behaviour must be defined before implementation is treated as covered by FR-01-01. | Current screen design; not specified in W1 FR-01-01 |
 
 ## 7. Linked requirements
