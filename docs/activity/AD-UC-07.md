@@ -65,6 +65,8 @@ Reading notes:
 |s2|Action|Display validation error / missing reason|FR-02-02|
 |s3|Action|Retrieve applicable EU ETS certificate price|FR-02-06|
 |s4|Action|Calculate embedded emissions, exemptions \& chargeable emissions|FR-02-03, FR-02-04, FR-02-05|
+|d2|Decision|Origin carbon-price evidence available?|FR-02-07|
+|s4b|Action|Determine eligible origin carbon-price amount under configured CBAM rules|FR-02-07|
 |s5|Action|Calculate estimated CBAM cost \& generate breakdown report|FR-02-08, FR-02-09|
 
 ## 3\. Branches and acceptance tests
