@@ -73,6 +73,8 @@ Reading notes:
 |-|-|-|-|
 |d1 \[Invalid / Missing]|Shipment batch loaded from database|Required fields (e.g., net weight, destination, verified PCF) are missing or out of eligible range|System displays specific blocking validation errors and returns flow to parameter selection|
 |d1 \[Valid]|Shipment batch loaded from database|All required shipment, destination, and carbon metrics are valid and complete|System retrieves the applicable EU ETS price, calculates emissions/exemptions, and generates the CBAM cost breakdown|
+|d2 \[Evidence available\]|Shipment data is valid|Evidence of an origin carbon price is available|System determines the amount eligible for recognition under configured CBAM rules and uses it in the estimated CBAM cost|
+|d2 \[No evidence\]|Shipment data is valid|No evidence of an origin carbon price is available|System proceeds without recognizing an origin carbon-price deduction and calculates the estimated CBAM cost|
 
 ## 4\. Object states used
 
