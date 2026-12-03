@@ -16,8 +16,8 @@
 | Sequence diagram | SD-UC-02 — submit methodology version, factor value, unit and effective date; validate; check version existence; request change justification when the factor/version exists; store/version and write audit log |
 | Linked requirement | FR-01-02 (Must) |
 | Mockup / Figma plugin | [Five numbered state mockups in §2](#2-mockup) — Default, Loading / Validating & Saving, Success / Version Saved, Validation Error and Change Justification Required. Planned Figma plugin task (not yet executed): **EcoTrace — Build S-F01-03 States**; intended target page: **03 — F-01 GHG Methodology & Emission Factor Library** (five editable state frames). |
-| Inputs | Methodology version; factor value; unit; effective date; change justification only when an existing factor/version is detected (SD-UC-02; AD-UC-02) |
-| Important limitation | W1 FR-01-02 explicitly requires storage of methodology version, factor value, unit and effective date; its BE work item specifies validation, storage and versioning. The existing-factor justification, Created/Updated By/At metadata and audit-log details are described in SD-UC-02 / AD-UC-02 but are not separate SHALL clauses in W1. Exact factor/methodology identifiers, validation ranges, permitted units, effective-date conflict rules and justification policy are not specified. The lifecycle status of the previous version and the handling/rollback behaviour if library or audit-log writes fail also remain unresolved. |
+| Inputs | Methodology version, factor value, unit and effective date; change justification only when an existing factor/version is detected (SD-UC-02 / AD-UC-02). |
+| Important limitation | Exact factor identifiers, validation rules, permitted units, effective-date constraints and justification policy are unspecified. Audit-log coverage, previous-version lifecycle and write-failure handling need confirmation; some are described in SD/AD but are not explicit in W1. |
 
 ## 1. Purpose
 
