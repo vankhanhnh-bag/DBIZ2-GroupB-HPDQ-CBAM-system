@@ -15,8 +15,8 @@
 | Activity diagram | AD-UC-04 — select shipment, check required shipment/batch references, request logistics emissions, calculate, store and review shipment PCF |
 | Sequence diagram | SD-UC-04 — shipment context from SAP S/4HANA; constituent-batch linkage and carbon intensity; logistics emissions from Hoa Phat Logistics; calculation, storage and display |
 | Mockup / Figma plugin | docs/external-design/screens/img/S-F01-01 — Default.png |
-| Inputs |  |
-| Important limitation | |
+| Inputs | User-selected shipment identifier; shipment/order context and product/batch identifiers retrieved from SAP S/4HANA; constituent-batch-to-shipment linkage and batch carbon intensities retrieved from EcoTrace carbon-data / traceability records; applicable shipment logistics emissions retrieved from Hoa Phat Logistics. The system uses constituent-batch carbon intensity and applicable logistics emissions to calculate the shipment-level PCF (SD-UC-04; FR-01-03, FR-01-05 and FR-01-07 provide supporting inputs). |
+| Important limitation | FR-01-05 defines the calculation inputs at a high level but does not specify the exact mathematical formula or aggregation/weighting rule, authoritative PCF unit and denominator, numeric precision/rounding, or detailed source-data contracts. SD-UC-04 and AD-UC-04 describe storing the calculated PCF in PCF Records, but W1 FR-01-05 explicitly requires calculation and does not expressly state persistence; confirm this requirement traceability. AD-UC-04 also models a missing shipment/batch/linkage branch using proposed FR-01-09, which is not present in W1 and is not an approved requirement. Handling for missing/invalid logistics emissions and source/service failures is not defined. |
 
 ## 1. Purpose
 
