@@ -12,7 +12,7 @@
 |Preconditions|User is authenticated with valid permissions; shipment and PCF data exist in the database|
 |Success end state|CBAM cost exposure and detailed breakdown report are calculated and displayed to the user|
 |Failure end state(s)|Loaded shipment data is incomplete or invalid; system displays error guidance and prompts user to select a valid batch|
-|FRs covered|FR-02-01, FR-02-02, FR-02-03, FR-02-04, FR-02-05, FR-02-06, FR-02-08, FR-02-09|
+|FRs covered|FR-02-01, FR-02-02, FR-02-03, FR-02-04, FR-02-05, FR-02-06, FR-02-07, FR-02-08, FR-02-09|
 |Business rules applied|BR-CBAM-01|
 |Version / status|v0.4 · Draft|
 |Author|Bảo Châu|
@@ -35,18 +35,24 @@ swimlane-beta TB
     s2("Display validation error / missing reason (FR-02-02)")
     s3("Retrieve applicable EU ETS certificate price (FR-02-06)")
     s4("Calculate embedded emissions, exemptions & chargeable emissions (FR-02-03, FR-02-04, FR-02-05)")
-    s5("Calculate estimated CBAM cost & generate breakdown report (FR-02-08, FR-02-09)")
+    d2{"Origin carbon-price evidence available?"}
+    s4b("Determine eligible origin carbon-price amount under configured CBAM rules (FR-02-07)")
+    s5("Calculate estimated CBAM cost using recognized origin carbon price & generate breakdown report (FR-02-08, FR-02-09)")
   end
   start --> m1 --> a1 --> s1 --> d1
   db1 -.-> s1
   d1 -->|"[Invalid / Missing]"| s2 --> m1
-  d1 -->|"[Valid]"| s3 --> s4 --> s5 --> a2 --> stop1
+  d1 -->|"[Valid]"| s3 --> s4 --> d2
+  d2 -->|"[Evidence available]"| s4b --> s5
+  d2 -->|"[No evidence]"| s5
+  s5 --> a2 --> stop1
 ```
 
 Reading notes:
 
 * The flow queries the Shipment \& PCF Database first to load relevant batch parameters before executing the validation logic.
 * If mandatory parameters or PCF values are missing, the flow redirects back through merge node m1 to allow user correction.
+* When origin carbon-price evidence is available, the system determines the amount eligible for recognition under configured CBAM rules (FR-02-07); when no evidence is available, the flow proceeds without an origin-price deduction.
 * The system lane is maintained as a single black-box lane (EcoTrace System) in accordance with Context Diagram specifications.
 
 ## 2\. Node trace
@@ -95,10 +101,10 @@ Reading notes:
 |Every decision has guards on all outgoing flows, no overlap, no gap|Pass|Bảo Châu|2026-11-02|
 |No action has two incoming flows (merge used instead)|Pass|Bảo Châu|2026-11-02|
 |Every fork has a matching join|Pass (N/A)|Bảo Châu|2026-11-02|
-|Every system action cites an FR|Pass|Bảo Châu|2026-11-02|
-|Every FR of this use case appears in the diagram|8 core FRs covered|Bảo Châu|2026-11-02|
+|Every system action cites an FR|Pass|Bảo Châu|2026-12-03|
+|Every FR of this use case appears in the diagram|9 core FRs covered (FR-02-01 to FR-02-09)|Bảo Châu|2026-12-03|
 |Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes|Pass|Bảo Châu|2026-11-02|
-|Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions|Pass|Bảo Châu|2026-11-02|
+|Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions|Pass; origin carbon-price recognition (FR-02-07) is now represented by d2 and s4b|Bảo Châu|2026-12-03|
 |AI critic prompt run, findings resolved or logged as open questions|Pass|Bảo Châu|2026-11-02|
 
 
