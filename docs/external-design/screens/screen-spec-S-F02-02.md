@@ -10,34 +10,34 @@
 | Priority | Must |
 | Feature | F-02 CBAM Compliance & Carbon Cost Estimation |
 | Activity diagrams | AD-UC-08 (actions "Review rule settings", "Create or edit a draft", "See access denied") |
-| Mockup images | `img/S-F02-02 — Default.png` (default), `img/S-F02-02 — Default — numbered.png`, four state images (section 2) |
+| Mockup images | `img/S-F02-02-default.png` (default), `img/S-F02-02-default-numbered.png`, four state images (section 2) |
 | Frame width | 1440px (exported at 1×, 1440 pixels) |
 | Figma frame | [01 — Done screens](https://www.figma.com/design/FTJibQtZrHIMHfwsJx7lT9/EcoTrace?node-id=8-73) |
 | Status | Draft for team review |
 
 ## 1. Purpose
 
-**Shown when:** an authenticated Compliance / Product Owner opens **CBAM & Carbon Cost > Regulatory Settings** and passes the view-authorization check. A denied request must not expose protected configuration data.
+**Shown when:** an authenticated Compliance / Product Owner opens **CBAM & Carbon Cost > Regulatory Settings**. Display configuration only after view authorization succeeds; otherwise show the Access Denied state without protected configuration data.
 
 **The user leaves this screen when:** they open S-F02-03 to create/edit a draft or use global navigation to return to the EcoTrace workspace. After successful activation/scheduling in S-F02-03, this screen can show the returned configuration and its updated effective-date context.
 
 ## 2. Mockup
 
-![S-F02-02 — Default](img/S-F02-02%20%E2%80%94%20Default.png)
+![S-F02-02 — Default](img/S-F02-02-default.png)
 
 **Numbered:** each number refers to the matching # in the element inventory in section 3. All five numbered UI states are shown directly below. Elements 12–15 (permission, loading, empty and system-error feedback) appear only in their respective states.
 
 | Default — numbered | Access Denied — numbered |
 |---|---|
-| ![S-F02-02 — Default numbered](img/S-F02-02%20%E2%80%94%20Default%20%E2%80%94%20numbered.png) | ![S-F02-02 — Access Denied numbered](img/S-F02-02%20%E2%80%94%20Access%20Denied%20%E2%80%94%20numbered.png) |
+| ![S-F02-02 — Default numbered](img/S-F02-02-default-numbered.png) | ![S-F02-02 — Access Denied numbered](img/S-F02-02-access-denied-numbered.png) |
 
 | Loading — numbered | Empty — numbered |
 |---|---|
-| ![S-F02-02 — Loading numbered](img/S-F02-02%20%E2%80%94%20Loading%20%E2%80%94%20numbered.png) | ![S-F02-02 — Empty numbered](img/S-F02-02%20%E2%80%94%20Empty%20%E2%80%94%20numbered.png) |
+| ![S-F02-02 — Loading numbered](img/S-F02-02-loading-numbered.png) | ![S-F02-02 — Empty numbered](img/S-F02-02-empty-numbered.png) |
 
 | System Error — numbered | |
 |---|---|
-| ![S-F02-02 — System Error numbered](img/S-F02-02%20%E2%80%94%20System%20Error%20%E2%80%94%20numbered.png) | |
+| ![S-F02-02 — System Error numbered](img/S-F02-02-system-error-numbered.png) | |
 
 All colours, fonts and corners follow the shared design conventions in
 [ui-conventions.md](../ui-conventions.md).

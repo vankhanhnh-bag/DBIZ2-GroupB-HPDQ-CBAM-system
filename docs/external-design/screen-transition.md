@@ -98,7 +98,7 @@ flowchart LR
 
   entry --> S00_01
   S00_01 -->|"authenticated; view permission granted"| S02_02
-  S00_01 -->|"view permission denied; access blocked"| workspace
+  S00_01 -->|"authenticated; view permission denied (restricted state)"| S02_02
   S02_02 -->|"reviews active and scheduled rule sets"| S02_02
   S02_02 -->|"creates a rule set or edits a draft; edit permitted"| S02_03
   S02_02 -->|"edit permission denied; remains read-only"| S02_02
