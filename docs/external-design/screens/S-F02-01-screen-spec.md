@@ -31,27 +31,27 @@
 
 ## 2. Mockup
 
-![S-F02-01 — Default](img/S-F02-01%20-%20Default.png)
+![S-F02-01 — Default](img/S-F02-01-default.png)
 
 **Numbered:** each number refers to the matching # in the element inventory in section 3. All five numbered UI states are shown directly below. The two modal surfaces are included after the screen states.
 
 | Default — numbered | Empty — numbered |
 |---|---|
-| ![S-F02-01 — Default numbered](img/S-F02-01%20-%20Default%20-%20numbered.png) | ![S-F02-01 — Empty numbered](img/S-F02-01%20-%20Empty%20-%20numbered.png) |
+| ![S-F02-01 — Default numbered](img/S-F02-01-default-numbered.png) | ![S-F02-01 — Empty numbered](img/S-F02-01-empty-numbered.png) |
 
 | Loading — numbered | Validation Error — numbered |
 |---|---|
-| ![S-F02-01 — Loading numbered](img/S-F02-01%20-%20Loading%20-%20numbered.png) | ![S-F02-01 — Validation Error numbered](img/S-F02-01%20-%20Validation%20Error%20-%20numbered.png) |
+| ![S-F02-01 — Loading numbered](img/S-F02-01-loading-numbered.png) | ![S-F02-01 — Validation Error numbered](img/S-F02-01-validation-error-numbered.png) |
 
 | Success — numbered | |
 |---|---|
-| ![S-F02-01 — Success numbered](img/S-F02-01%20-%20Success%20-%20numbered.png) | |
+| ![S-F02-01 — Success numbered](img/S-F02-01-success-numbered.png) | |
 
 **Modal surfaces — numbered:** each number refers to the matching modal-related element in the element inventory in section 3.
 
 | M-F02-01 — CBAM Result & Share | M-F02-02 — View Assumptions |
 |---|---|
-| ![M-F02-01 — CBAM Result & Share numbered](img/M-F02-01%20-%20CBAM%20Result%20%26%20Share%20-%20numbered.png) | ![M-F02-02 — View Assumptions numbered](img/M-F02-02%20-%20View%20Assumptions%20-%20numbered.png) |
+| ![M-F02-01 — CBAM Result & Share numbered](img/M-F02-01-cbam-result-and-share-numbered.png) | ![M-F02-02 — View Assumptions numbered](img/M-F02-02-view-assumptions-numbered.png) |
 
 All colours, fonts and corners follow the shared design conventions in
 [ui-conventions.md](../ui-conventions.md).
