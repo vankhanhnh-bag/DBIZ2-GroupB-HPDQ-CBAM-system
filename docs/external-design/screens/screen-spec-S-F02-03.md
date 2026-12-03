@@ -10,7 +10,7 @@
 | Priority | Must |
 | Feature | F-02 CBAM Compliance & Carbon Cost Estimation |
 | Activity diagrams | AD-UC-08 (actions "Edit regulatory parameters", "Save draft", "Validate and activate") |
-| Mockup images | `img/S-F02-03 — Default.png` (default), `img/S-F02-03 — Default — numbered.png`, four state images (section 2) |
+| Mockup images | `img/S-F02-03-default.png` (default), `img/S-F02-03-default-numbered.png`, four state images (section 2) |
 | Frame width | 1440px (exported at 1×, 1440 pixels) |
 | Figma frame | [01 — Done screens](https://www.figma.com/design/FTJibQtZrHIMHfwsJx7lT9/EcoTrace?node-id=8-73) |
 | Status | Draft for team review |
@@ -19,25 +19,25 @@
 
 **Shown when:** a Compliance / Product Owner selects **Create New Rule Set** or **Edit** on an available draft in S-F02-02 and the relevant edit permission has been granted. Existing active/historical configurations must not silently become editable drafts.
 
-**The user leaves this screen when:** they save a draft and retain it, cancel an activation confirmation, receive validation/authorization feedback, return to Regulatory Settings or complete activation/scheduling and return to S-F02-02. An unsuccessful activation must not be represented as success.
+**The user leaves this screen when:** they return to Regulatory Settings/workspace or complete activation/scheduling and return to S-F02-02. Saving a draft, cancelling confirmation, or receiving validation/authorization feedback keeps the user in the editor (unless editor-entry access is denied). An unsuccessful activation must not be represented as success.
 
 ## 2. Mockup
 
-![S-F02-03 — Default](img/S-F02-03%20%E2%80%94%20Default.png)
+![S-F02-03 — Default](img/S-F02-03-default.png)
 
 **Numbered:** each number refers to the matching # in the element inventory in section 3. All five numbered UI states/surfaces are shown directly below. Elements 9–10 appear in Validation Error, 11 in Draft Saved, 12 in Activation Success, and 13–16 in the confirmation modal.
 
 | Default — numbered | Validation Error — numbered |
 |---|---|
-| ![S-F02-03 — Default numbered](img/S-F02-03%20%E2%80%94%20Default%20%E2%80%94%20numbered.png) | ![S-F02-03 — Validation Error numbered](img/S-F02-03%20%E2%80%94%20Validation%20Error%20%E2%80%94%20numbered.png) |
+| ![S-F02-03 — Default numbered](img/S-F02-03-default-numbered.png) | ![S-F02-03 — Validation Error numbered](img/S-F02-03-validation-error-numbered.png) |
 
 | Draft Saved — numbered | Activation Success — numbered |
 |---|---|
-| ![S-F02-03 — Draft Saved numbered](img/S-F02-03%20%E2%80%94%20Draft%20Saved%20%E2%80%94%20numbered.png) | ![S-F02-03 — Activation Success numbered](img/S-F02-03%20%E2%80%94%20Activation%20Success%20%E2%80%94%20numbered.png) |
+| ![S-F02-03 — Draft Saved numbered](img/S-F02-03-draft-saved-numbered.png) | ![S-F02-03 — Activation Success numbered](img/S-F02-03-activation-success-numbered.png) |
 
 | Confirm Activation (M-F02-03) — numbered | |
 |---|---|
-| ![M-F02-03 — Confirm Rule Set Activation numbered](img/M-F02-03%20%E2%80%94%20Confirm%20Rule%20Set%20Activation%20%E2%80%94%20numbered.png) | |
+| ![M-F02-03 — Confirm Rule Set Activation numbered](img/M-F02-03-confirm-rule-set-activation-numbered.png) | |
 
 M-F02-03 is a confirmation overlay on S-F02-03, not a separate Screen Spec.
 
@@ -55,7 +55,7 @@ All colours, fonts and corners follow the shared design conventions in
 | 5 | Source references | Text input / reference rows | Regulatory/source citations associated with configured parameters (FR-02-15) | Yes | Persist references as part of draft; exact required format and URL validation are open. |
 | 6 | Effective date | Date picker / input | Requested effective date for activation (FR-02-17) | Yes, for activation | Must not conflict with existing effective periods; do not invent timezone/scheduling rules. |
 | 7 | Save Draft | Primary/secondary action | New or edited draft values and references | Yes | Save draft version (FR-02-15) after edit authorization; record change (FR-04-04). Draft save does not mean activation. |
-| 8 | Validate & Activate request / validation checklist | Action button / checklist panel | Primary Validate & Activate, pre-activation checks and illustrated Review Activation button (FR-02-16–17) | Conditional | Activation requires authorization and validation. The precise ordering between Review Activation, modal confirmation and service checks needs team confirmation. |
+| 8 | Validate & Activate request / validation checklist | Action button / checklist panel | Primary Validate & Activate, pre-activation checks and illustrated Review Activation button (FR-02-16–17) | Conditional | Activation requires authorization and validation. Working flow: confirmation precedes authoritative server-side checks. Preliminary validation and the separate Review Activation control remain open. |
 | 9 | Validation error summary | Error banner / checklist feedback | Missing mandatory values, invalid ranges and conflicting effective periods returned by service (FR-02-16) | Conditional | Block activation; error banner/checklist show reasons without implying a successful change. |
 | 10 | Field-level errors | Inline feedback | Parameter, source or effective-date validation reasons from service | Conditional | Attach error text to affected control; preserve user draft context where allowed. |
 | 11 | Draft saved confirmation | Toast / banner | Confirmation of persisted draft/version (FR-02-15) | Conditional | Clearly say Saved as draft; do not show Active without authorization and activation. |
@@ -87,7 +87,7 @@ All colours, fonts and corners follow the shared design conventions in
 | 3 | Save Draft | Clicks | Checks permission, saves the new/updated draft version and records immutable audit entry. | S-F02-03 — Draft Saved |
 | 4 | Activate / Validate & Activate | Requests activation | Opens M-F02-03 to confirm the consequential system-wide action. | M-F02-03 overlay on S-F02-03 |
 | 5 | Cancel on M-F02-03 | Clicks | Dismisses modal without activation; retains already saved draft. | S-F02-03 |
-| 6 | Confirm Activation on M-F02-03 | Confirms | Checks activation permission, validates mandatory values, ranges and effective-period conflicts; blocks invalid activation with reasons. | S-F02-03 — Validation Error if invalid |
+| 6 | Confirm Activation on M-F02-03 | Confirms | Checks activation permission, validates mandatory values, ranges and effective-period conflicts; blocks invalid activation with reasons and retains editor context. Correction may start a new attempt. | S-F02-03 — Validation Error if invalid |
 | 7 | Valid activation result | Reviews confirmation | System versions rule set with effective date, preserves history, logs change and returns activated/scheduled outcome. | S-F02-03 — Activation Success; then S-F02-02 |
 | 8 | Edit permission denied | Attempts a protected write | Denies write; no new persisted draft or audit success is claimed. | Safe in-place feedback; S-F02-02 or S-F02-03 depending on point of failure |
 | 9 | Activation permission denied | Attempts activation | Denies activation; draft is not activated and no activation success is shown. | Stays on S-F02-03 |
@@ -142,8 +142,8 @@ The modal is **not** a third screen and has no separate Screen Spec: it is fully
 | 2 | What mandatory-value rules, permissible ranges and effective-period overlap rules are enforced, and are any validations applied before Save Draft? | Yes — activation acceptance criteria | Open |
 | 3 | Are view, edit and activate different RBAC permission keys? Which actors may save drafts versus activate them? | Yes — access policy | Open; SD-UC-08 documents separate checks but not keys |
 | 4 | How is a future effective date represented (Scheduled vs Active); what clock/event makes the version applicable? | Yes — scheduling lifecycle | Open |
-| 5 | Can a rejected activation be corrected/retried without leaving the editor, or does UC-08 need a new invocation? | No — recovery-flow decision | Open; AD-UC-08 currently ends the invalid branch |
-| 6 | Does activation confirmation occur before or after service-side validation and authorization, and how should errors return after the modal? | Yes — UI/sequence handoff | Open; Screen Transition places modal before confirmation; SD-UC-08 models checks after the activation request |
+| 5 | Can a rejected activation be corrected/retried without leaving the editor, or does UC-08 need a new invocation? | No — recovery-flow decision | Working alignment: failed activation attempt ends while the editor stays open; same-invocation retry remains open |
+| 6 | Does activation confirmation occur before or after service-side validation and authorization, and how should errors return after the modal? | Yes — UI/sequence handoff | Working alignment: confirmation precedes authoritative server checks; preliminary checklist behavior remains open |
 | 7 | What happens on draft-save failure, activation service failure or audit-log write failure? Is operation atomic/rolled back? | Yes — failure handling | Open; SD-UC-08 does not define these error branches |
 | 8 | Should prior versions be shown in the editor or only retained in the data service? How can users inspect historical sources? | No — history presentation | Open |
 | 9 | Are rule-set identifiers/versions generated on draft save, and what is the approved display format? | No — display contract | Open |
