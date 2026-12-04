@@ -42,6 +42,8 @@ Partical Carbon Data numbered
 Data Error numbered
 <img width="1453" height="1037" alt="S-F03-02 — System Data Error — numbered" src="img/S-F03-02%20%E2%80%94%20System%20Data%20Error%20%E2%80%94%20numbered%20.png" />
 
+Modal surfaces — numbered: each number refers to the matching modal-related element in the element inventory in section 3.
+
 ## 3. Element inventory
 
 | # | Element | Type | Content / data source | Required | Validation / behaviour |
