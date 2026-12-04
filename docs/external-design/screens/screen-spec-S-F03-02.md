@@ -28,20 +28,21 @@
 **The user leaves this screen when:** they click **Edit criteria** to return to `S-F03-01`, click **View carbon profile** to inspect underlying product PCF traceability (`F-01`), or navigate to another module via the EcoTrace workspace sidebar.
 
 ## 2. Mockup
-<img width="1192" height="1024" alt="S-F03-02 - Default" src="https://github.com/user-attachments/assets/b3690ec3-6859-47a9-81d7-a1ea8b9edcc7" />
+![S-F03-02 — Default](img/S-F03-02-default.png)
 
+**Numbered:** each number refers to the matching # in the element inventory in section 3. All five numbered UI states are shown directly below.
 
-Default numbered
-<img width="1453" height="1037" alt="S-F03-02 — Default — numbered" src="img/S-F03-02%20%E2%80%94%20Default%20%E2%80%94%20numbered%20.png" />
-Calculation scores numbered
-<img width="1453" height="1037" alt="S-F03-02 — Calculation Scores — numbered" src="img/S-F03-02%20%E2%80%94%20Calculation%20Scores%20%E2%80%94%20numbered%20.png" />
-Recommendation Saved numbered
-<img width="1453" height="1037" alt="S-F03-02 — Recommendation Saved — numbered" src="img/S-F03-02%20%E2%80%94%20Recommendation%20Saved%20%E2%80%94%20numbered%20.png" />
-Partical Carbon Data numbered
-<img width="1453" height="1037" alt="S-F03-02 — Partial Carbon Data — numbered" src="img/S-F03-02%20%E2%80%94%20Partical%20Carbon%20Data%20%E2%80%94%20numbered%20.png" />
-Data Error numbered
-<img width="1453" height="1037" alt="S-F03-02 — System Data Error — numbered" src="img/S-F03-02%20%E2%80%94%20System%20Data%20Error%20%E2%80%94%20numbered%20.png" />
+| Default — numbered | Loading · Calculating Scores — numbered |
+|---|---|
+| ![S-F03-02 — Default numbered](img/S-F03-02-default-numbered.png) | ![S-F03-02 — Loading Calculating Scores numbered](img/S-F03-02-loading-calculation-scores-numbered.png) |
 
+| Success · Recommendation Saved — numbered | Partial Carbon Data — numbered |
+|---|---|
+| ![S-F03-02 — Recommendation Saved numbered](img/S-F03-02-success-recommendation-saved-numbered.png) | ![S-F03-02 — Partial Carbon Data numbered](img/S-F03-02-partical-carbon-data-numbered.png) |
+
+**Data Error — numbered**
+
+![S-F03-02 — Data Error numbered](img/S-F03-02-data-error-numbered%20.png)
 Modal surfaces — numbered: each number refers to the matching modal-related element in the element inventory in section 3.
 
 ## 3. Element inventory
