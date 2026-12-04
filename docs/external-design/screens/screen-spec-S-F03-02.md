@@ -40,10 +40,16 @@
 |---|---|
 | ![S-F03-02 — Recommendation Saved numbered](img/S-F03-02-success-recommendation-saved-numbered.png) | ![S-F03-02 — Partial Carbon Data numbered](img/S-F03-02-partical-carbon-data-numbered.png) |
 
+
 **Data Error — numbered**
 
 ![S-F03-02 — Data Error numbered](img/S-F03-02-data-error-numbered%20.png)
 Modal surfaces — numbered: each number refers to the matching modal-related element in the element inventory in section 3.
+
+**View Calculation Breakdown — numbered**
+
+![M-F03-01 — View Calculation Breakdown numbered](img/M-F03-01-view-calculation-breakdown-numbered.png)
+
 
 ## 3. Element inventory
 
