@@ -2,7 +2,7 @@
 
 Lesson 4 (Prof. Seki, architectural design). The steps follow the design process of the lecture:
 stakeholder requirements, system requirements, functional design, physical design, three layers.
-Decisions are recorded as ADRs (section 4).
+Decisions are recorded as individual ADRs in `adr/` and indexed in section 4.
 
 | Field | Value |
 |---|---|
@@ -114,10 +114,10 @@ groups of W0 Table 4.
 
 | ADR | Decision | Status |
 |---|---|---|
-| ADR-001 | One responsive web app for all user groups, no native app | Proposed |
-| ADR-002 | All data from SAP S/4HANA, Hoa Phat Logistics and the EU ETS price source goes through one Integration adapter | Proposed |
-| ADR-003 | Sign-in, roles (RBAC) and the audit log are kept inside the platform, in the Access & audit service | Proposed |
-| ADR-004 | Every PCF and CBAM result is stored with its inputs, methodology version and regulation version | Proposed |
+| [ADR-001](adr/ADR-001-one-responsive-web-app.md) | One responsive web app for all user groups | Proposed |
+| [ADR-002](adr/ADR-002-integration-adapter.md) | One integration adapter for external systems | Proposed |
+| [ADR-003](adr/ADR-003-access-and-audit-service.md) | Platform sign-in, RBAC and audit service | Proposed |
+| [ADR-004](adr/ADR-004-versioned-calculation-records.md) | Store PCF and CBAM results with versions | Proposed |
 
 ## 5. Open points
 
@@ -135,3 +135,4 @@ groups of W0 Table 4.
 |---|---|---|---|
 | v1 | Lesson 1 | Web app, Access & audit service, Carbon data / traceability service, PCF service, CBAM service, Green steel comparison service, Report service, Integration adapter, database | First draft |
 | v2 | Lesson 4 | "From" column now uses the official StR-01 to StR-12 of the CVCA; draft stakeholder table removed; inputs name the official CVCA and Context Diagram; open points updated | CVCA and Context Diagram finalized |
+| v2.1 | 2026-12-04 | Linked the four existing proposed decisions to individual ADR files; no status or decision changed | Match the DBIZ2 design-package structure |

@@ -52,10 +52,10 @@ Each lesson writes into its own folder.
 ```text
 README.md                    this file
 docs/
-  project/                   Lessons 1-2   project-brief.md (ai-log.md not present)
+  project/                   Lessons 1-2   project-brief.md, ai-log.md
   context/                   Lesson 3      cvca.md, context_diagram.md
   use-case/                  Lesson 4      use-case-diagram.md, SD-<UC-ID>.md
-  architecture/              Lesson 4      architecture.md (ADRs in section 4)
+  architecture/              Lesson 4      architecture.md, adr/ADR-<nnn>-<title>.md
   function-list/             Lessons 5-6   Parameters.md, W0_Scope.md, W1_FunctionList.md,
                                            W2_Costing.md, W2_Rollup.md, W3_CrossReview.md,
                                            W4_Prioritization.md, W5_Handover.md, W6_CashFlow.md
@@ -77,12 +77,12 @@ docs/
 | Actors and use cases (diagram) | `docs/use-case/use-case-diagram.md` | W0, AD, usage flow |
 | How the system's parts talk for one use case | `docs/use-case/SD-UC-xx.md` | W1 source trace, AD |
 | System requirements `SyR-xx`, functional and physical design | `docs/architecture/architecture.md` | ADRs, W1 |
-| Technical decisions `ADR-nnn` | `docs/architecture/architecture.md`, section 4 | W1, architecture |
+| Technical decisions `ADR-nnn` | `docs/architecture/adr/` (indexed in architecture.md section 4) | W1, architecture |
 | Use case inventory `UC-xx` and its feature | `docs/function-list/W0_Scope.md`, Table 1 | AD index, usage flow, screens |
 | Features `F-xx` | W0 Table 2 | W1, screen IDs |
 | Won't-have (out of scope) | W0 Table 3 | everyone: never build these |
 | Data groups (what is stored) | W0 Table 4 | Screen Spec data sources |
-| Business rules `BR-xx` | W0, "Business rules" (not yet present; rule references in ADs need confirmation) | W1, AD, Screen Spec |
+| Business rules `BR-xx` | W0, "Business rules" | W1, AD, Screen Spec |
 | Functions `FR-xx-yy` with the EARS acceptance criterion | `docs/function-list/W1_FunctionList.md` | AD, Screen Spec, tests |
 | Effective priority (Must, Should, Could) | `docs/function-list/W4_Prioritization.md` | screen list, build order |
 | Cost, scenarios, baseline for DBIZ3 | `docs/function-list/W2_Costing.md`, `W2_Rollup.md`, `W5_Handover.md`, `W6_CashFlow.md` | project decisions |
@@ -93,7 +93,7 @@ docs/
 | Navigation between screens | `docs/external-design/screen-transition.md` | Screen Spec section 5 |
 | Language, formats, components, messages, design tokens | `docs/external-design/ui-conventions.md` | every screen |
 | One screen: elements, states, interactions, rules `SR-nnn` | `docs/external-design/screens/screen-spec-S-Fxx-nn.md` | build and test |
-| Mistakes AI made and what the team decided | `docs/project/ai-log.md` (not present) | |
+| Mistakes AI made and what the team decided | `docs/project/ai-log.md` | |
 
 ## 4. IDs
 
@@ -101,10 +101,10 @@ docs/
 |---|---|---|---|
 | Stakeholder requirement | `StR-nn` | StR-01 | CVCA section 3 |
 | System requirement | `SyR-nn` | SyR-01 | architecture.md section 1 |
-| Decision | `ADR-nnn` | ADR-004 | architecture.md section 4 |
+| Decision | `ADR-nnn` | ADR-004 | `docs/architecture/adr/` |
 | Use case | `UC-nn` | UC-01 | W0 Table 1 |
 | Feature | `F-nn` (`F-04` = platform and access; `F-00` = shared screens) | F-01 | W0 Table 2 |
-| Business rule | `BR-nn` (canonical pattern not yet confirmed) | BR-CBAM-01 (AD reference) | W0 Business rules (not yet present) |
+| Business rule | `BR-nn` (retain existing `BR-CBAM-01`) | BR-02 | W0 Business rules |
 | Function (L2) | `FR-<feature>-<nn>` | FR-01-04 | W1 |
 | Sequence diagram | `SD-<UC-ID>` | SD-UC-01 | `docs/use-case/` |
 | Activity diagram | `AD-<UC-ID>` | AD-UC-07 | `docs/activity/` |
@@ -168,17 +168,18 @@ The design package covers Lessons 1–8, with remaining gaps and decisions recor
 An agent must not treat those gaps as decided.
 
 - All 12 Sequence Diagrams (SD-UC-01 to SD-UC-12) are present, including SD-UC-05; the
-  missing-SD-UC-05 finding in the activity index is outdated. UC-01 naming and actor
+  corresponding missing-file finding in the activity index is closed. UC-01 naming and actor
   reconciliation between W0 and the other source documents remains open.
 - Eleven Activity Diagrams are present. AD-UC-05 is not required in the current Must-only
   scope (FR-01-06 is Should). AD-UC-03 and AD-UC-12 cover their Must slices only; the
   proposed FR-01-09 in AD-UC-04 and audit viewer scope remain unresolved.
 - All 14 Screen Specs listed in the Screen List are present, with mockups and numbered images.
   Their draft status, incomplete verification and open questions must not be treated as
-  final acceptance. Architecture is present; ADRs are recorded in architecture.md section 4.
-- Open questions are recorded in the AD and Screen Spec files. A separate W0 Business rules
-  section and project ai-log.md are not present; no missing decisions or AI-log entries are
-  invented.
+  final acceptance. Architecture is present; the four ADR files are indexed in architecture.md
+  section 4 and retain their Proposed status.
+- Open questions are recorded in the AD and Screen Spec files. W0 Business rules consolidates
+  existing W1 constraints; ai-log.md records evidenced AI suggestions and corrections.
+  Unconfirmed thresholds, policies and earlier AI history are not invented.
 
 ## 8. Reading order for people
 
@@ -189,8 +190,8 @@ An agent must not treat those gaps as decided.
 | 3 | L3 | [context_diagram.md](docs/context/context_diagram.md) | EcoTrace as a black box and the entities around it |
 | 4 | L4 | [use-case-diagram.md](docs/use-case/use-case-diagram.md) | Who wants EcoTrace to do what; list of sequence diagrams |
 | 5 | L4 | [SD-UC-01.md](docs/use-case/SD-UC-01.md), [SD-UC-02.md](docs/use-case/SD-UC-02.md), [SD-UC-03.md](docs/use-case/SD-UC-03.md), [SD-UC-04.md](docs/use-case/SD-UC-04.md), [SD-UC-05.md](docs/use-case/SD-UC-05.md), [SD-UC-06.md](docs/use-case/SD-UC-06.md), [SD-UC-07.md](docs/use-case/SD-UC-07.md), [SD-UC-08.md](docs/use-case/SD-UC-08.md), [SD-UC-09.md](docs/use-case/SD-UC-09.md), [SD-UC-10.md](docs/use-case/SD-UC-10.md), [SD-UC-11.md](docs/use-case/SD-UC-11.md), [SD-UC-12.md](docs/use-case/SD-UC-12.md) | How the parts of EcoTrace talk for each use case |
-| 6 | L4 | [architecture.md](docs/architecture/architecture.md) | System requirements, functional and physical design, three layers, decisions |
-| 7 | L5 | [W0_Scope.md](docs/function-list/W0_Scope.md) | Use case inventory, features, Won't-have, data; separate business rules not yet present |
+| 6 | L4 | [architecture.md](docs/architecture/architecture.md) and [adr/](docs/architecture/adr/) | System requirements, functional and physical design, three layers, decisions |
+| 7 | L5 | [W0_Scope.md](docs/function-list/W0_Scope.md) | Use case inventory, features, Won't-have, data, business rules |
 | 8 | L5 | [W1_FunctionList.md](docs/function-list/W1_FunctionList.md) | Every function with its EARS criterion, split into work items |
 | 9 | L5 | [W2_Costing.md](docs/function-list/W2_Costing.md), [W2_Rollup.md](docs/function-list/W2_Rollup.md), [W3_CrossReview.md](docs/function-list/W3_CrossReview.md), [W4_Prioritization.md](docs/function-list/W4_Prioritization.md), [W5_Handover.md](docs/function-list/W5_Handover.md) | Cost, cross-review, priorities, threshold checks, three scenarios |
 | 10 | L6 | [W6_CashFlow.md](docs/function-list/W6_CashFlow.md) | Cash flow, NPV, IRR, payback for the three scenarios |
@@ -198,8 +199,8 @@ An agent must not treat those gaps as decided.
 | 12 | L8 | [usage-flow.md](docs/external-design/usage-flow.md) | One usage flow per actor, linked to activity diagrams and screens |
 | 13 | L8 | [screen-list.md](docs/external-design/screen-list.md), [screen-transition.md](docs/external-design/screen-transition.md), [ui-conventions.md](docs/external-design/ui-conventions.md) | Screens, how users move, shared conventions and design tokens |
 | 14 | L8 | [screen-spec-S-F00-01.md](docs/external-design/screens/screen-spec-S-F00-01.md), [screen-spec-S-F01-01.md](docs/external-design/screens/screen-spec-S-F01-01.md), [screen-spec-S-F01-02.md](docs/external-design/screens/screen-spec-S-F01-02.md), [screen-spec-S-F01-03.md](docs/external-design/screens/screen-spec-S-F01-03.md), [screen-spec-S-F01-04.md](docs/external-design/screens/screen-spec-S-F01-04.md), [screen-spec-S-F01-05.md](docs/external-design/screens/screen-spec-S-F01-05.md), [screen-spec-S-F01-06.md](docs/external-design/screens/screen-spec-S-F01-06.md), [screen-spec-S-F02-01.md](docs/external-design/screens/screen-spec-S-F02-01.md), [screen-spec-S-F02-02.md](docs/external-design/screens/screen-spec-S-F02-02.md), [screen-spec-S-F02-03.md](docs/external-design/screens/screen-spec-S-F02-03.md), [screen-spec-S-F03-01.md](docs/external-design/screens/screen-spec-S-F03-01.md), [screen-spec-S-F03-02.md](docs/external-design/screens/screen-spec-S-F03-02.md), [screen-spec-S-F04-01.md](docs/external-design/screens/screen-spec-S-F04-01.md), [screen-spec-S-F04-02.md](docs/external-design/screens/screen-spec-S-F04-02.md) | Screen Specs: elements, states, interactions, rules and numbered images |
-| all | all | `ai-log.md` (not present) | Where AI suggested something wrong, and what the team did |
+| all | all | [ai-log.md](docs/project/ai-log.md) | Where AI suggested something wrong, and what the team did |
 
 **For student teams.** This repository follows the same map and README sections as the DBIZ2
 worked example, written for EcoTrace. The architecture folder is included, with decisions recorded
-in `architecture.md` as stated in sections 3 and 7.
+in `adr/` and indexed in `architecture.md` as stated in sections 3 and 7.

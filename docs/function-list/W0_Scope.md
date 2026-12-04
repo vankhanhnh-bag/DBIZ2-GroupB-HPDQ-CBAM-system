@@ -93,3 +93,23 @@
 |---|---|
 | Total data-function points | 58 |
 <!-- END:data_fn_total -->
+
+## Business rules
+
+Rules below consolidate constraints already stated in [W1](W1_FunctionList.md); the existing `BR-CBAM-01` identifier is retained. New BR IDs index these existing constraints, not new scope. Detailed formulas, thresholds, eligibility criteria and unresolved policies remain subject to the linked FRs and open questions. This table is maintained outside the generated workbook blocks.
+
+| BR | Rule |
+|---|---|
+| BR-01 | A supplier delivery must capture supplier identity, raw material type, quantity and supplier-declared carbon data (FR-01-01). |
+| BR-02 | GHG methodology and emission-factor configurations retain methodology version, factor value, unit and effective date (FR-01-02). |
+| BR-03 | Batch carbon intensity uses production, energy and applicable emission-factor data (FR-01-03). |
+| BR-04 | Shipment PCF is calculated from constituent-batch carbon intensities and applicable logistics emissions (FR-01-05). |
+| BR-05 | Supplier, production and shipment records are linked to upstream raw material sources and downstream shipped batches (FR-01-07). |
+| BR-CBAM-01 | Missing or invalid required shipment, product, carbon or destination data blocks CBAM estimation; the validation reason is displayed (FR-02-02; existing ID in AD-UC-07). |
+| BR-06 | Verified embedded emissions use applicable product carbon intensity and shipment net weight; chargeable emissions are verified embedded emissions less exempt emissions determined under configured rules (FR-02-03 to FR-02-05). |
+| BR-07 | The CBAM estimate uses the certificate price applicable to the selected reference date. An origin carbon-price amount is eligible for recognition only when supported by evidence and configured rules (FR-02-06, FR-02-07). |
+| BR-08 | A rule set with missing mandatory values, invalid ranges or conflicting effective periods cannot be activated (FR-02-16). |
+| BR-09 | A validated, authorized rule-set activation is versioned with its effective date; new estimates use the applicable version and prior versions remain traceable (FR-02-17). |
+| BR-10 | Green steel options are scored using weighted criteria; eligible options are ranked and assigned Primary and Alternative recommendation flags under the defined recommendation rules (FR-03-03, FR-03-04). |
+| BR-11 | Authentication requires valid credentials or configured OTP; protected resources require the corresponding RBAC permission (FR-04-01, FR-04-03). |
+| BR-12 | System-altering actions generate immutable audit log entries automatically (FR-04-04). |

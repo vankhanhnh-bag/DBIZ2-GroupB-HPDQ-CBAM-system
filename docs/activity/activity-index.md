@@ -9,7 +9,7 @@ diagram, so a reader can see that the decision was made on purpose.
 |---|---|---|---|---|---|
 | 1 | UC-01 is "Submit production & energy data" in W0, but "Submit supplier & raw material carbon data" in the Use Case Diagram, W1 and AD-UC-01 | W0 / Use Case Diagram | Confirm the approved UC-01 name and actor, then align the source documents | Not assigned | Open |
 | 2 | `AD-UC-05.md` is absent from the activity folder; UC-05 / FR-01-06 is Should and is not required by the current Must-only activity-diagram rule | Activity Diagram / W4 | No AD action for the current Must-only scope; create an AD only if the team later decides to document the Should flow | Not assigned | Closed — not required for current scope |
-| 3 | SD-UC-05 is listed in the Use Case Diagram, but the corresponding file is absent | Sequence Diagrams | Complete or formally account for the missing sequence diagram before final cross-check | Not assigned | Open |
+| 3 | SD-UC-05 was listed in the Use Case Diagram before its file existed | Sequence Diagrams | [SD-UC-05.md](../use-case/SD-UC-05.md) is now present; content review remains separate | Not assigned | Closed — file present (2026-12-04) |
 | 4 | AD-UC-04 refers to proposed `FR-01-09`, while W1 currently stops at `FR-01-08` for F-01 | W1 / AD-UC-04 | Decide whether to add the requirement to W1 or align the AD to existing approved FRs | Not assigned | Open |
 | 5 | The Screen List marks S-F04-02 (Audit Log Viewer) as Must for reviewing system activity, but W1 FR-04-04 only specifies automatic recording; FR-04-03 is traced to UC-11 | W1 / Screen List | Confirm whether audit-log viewing needs an explicit FR or whether the viewer should be deferred/reclassified | Not assigned | Open |
 
