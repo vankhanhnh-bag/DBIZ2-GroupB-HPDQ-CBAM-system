@@ -28,23 +28,25 @@
 **The user leaves this screen when:** valid comparison criteria match at least one product profile and data retrieval completes, automatically navigating to `S-F03-02` (**Green Steel Comparison & Recommendation Board**), or when the user navigates away via the global EcoTrace sidebar.
 
 ## 2. Mockup
+![S-F03-01 — Default](img/S-F03-01-default.png)
 
-<img width="1440" height="1024" alt="S-F03-01 — Default" src="https://github.com/user-attachments/assets/56dde6c1-e8ea-47d6-831b-ac7c362c87ad" />
+**Numbered:** each number refers to the matching # in the element inventory in section 3. All seven numbered UI states are shown directly below.
 
-Default — numbered
-<img width="1453" height="1037" alt="S-F03-01 — Default — numbered" src="img/S-F03-01%20%E2%80%94%20Default%20%E2%80%94%20numbered.png" />
-Validation Error — numbered
-<img width="1453" height="1037" alt="S-F03-01 — Validation Error — numbered" src="img/S-F03-01%20%E2%80%94%20Validation%20Error%20%E2%80%94%20numbered%20.png" />
-No Matching Products — numbered
-<img width="1453" height="1037" alt="S-F03-01 — No Matching Products — numbered" src="img/S-F03-01%20%E2%80%94%20No%20Matching%20Products%20%E2%80%94%20numbered%20.png" />
-Loading · Comparing — numbered
-<img width="1453" height="1037" alt="S-F03-01 — Loading · Comparing — numbered" src="img/S-F03-01%20%E2%80%94%20Loading%20%C2%B7%20Comparing%20%E2%80%94%20numbered%20.png" />
-Dropdown Open — numbered
-<img width="1453" height="1037" alt="S-F03-01 — Dropdown Open — numbered" src="img/S-F03-01%20%E2%80%94%20Dropdown%20Open%20%E2%80%94%20numbered%20.png" />
-Data Error — numbered
-<img width="1453" height="1037" alt="S-F03-01 — Data Error — numbered" src="img/S-F03-01%20%E2%80%94%20Data%20Error%20%E2%80%94%20numbered%20.png" />
-Criteria Selected — numbered
-<img width="1453" height="1037" alt="S-F03-01 — Criteria Selected — numbered" src="img/S-F03-01%20%E2%80%94%20Criteria%20Selected%20%E2%80%94%20numbered%20.png" />
+| Default — numbered | Dropdown Open — numbered |
+|---|---|
+| ![S-F03-01 — Default numbered](img/S-F03-01-default-numbered.png) | ![S-F03-01 — Dropdown Open numbered](img/S-F03-01-dropdown-open-numbered.png) |
+
+| Criteria Selected — numbered | Validation Error — numbered |
+|---|---|
+| ![S-F03-01 — Criteria Selected numbered](img/S-F03-01-criteria-selected-numbered.png) | ![S-F03-01 — Validation Error numbered](img/S-F03-01-validation-error-numbered.png) |
+
+| Loading · Comparing — numbered | No Matching Products — numbered |
+|---|---|
+| ![S-F03-01 — Loading Comparing numbered](img/S-F03-01-loading-comparing-numbered.png) | ![S-F03-01 — No Matching Products numbered](img/S-F03-01-no-matching-products-numbered.png) |
+
+**Data Error — numbered**
+
+![S-F03-01 — Data Error numbered](img/S-F03-01-data-error-numbered.png)
 
 
 ## 3. Element inventory
