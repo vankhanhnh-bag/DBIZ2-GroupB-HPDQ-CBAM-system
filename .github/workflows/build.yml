@@ -1,7 +1,7 @@
 name: Rebuild markdown tables
 on:
   push:
-    paths: ["docs/**", "model/**", "build.py", "tables.py"]
+    paths: ["docs/**", "model/**", "build.py", "tables.py", "scripts/**"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,11 +14,12 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - run: sudo apt-get update && sudo apt-get install -y libreoffice-calc
+      - run: python scripts/add_fr_01_09.py
       - run: python build.py sync
       - name: Commit recalculated tables
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add docs
+          git add docs model
           git diff --cached --quiet || git commit -m "Auto-recalculate derived tables"
           git push

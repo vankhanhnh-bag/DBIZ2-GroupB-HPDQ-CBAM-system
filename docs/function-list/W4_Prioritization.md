@@ -38,6 +38,7 @@
 | F-01 | FR-01-06 | Perform Scope 3 assessment | Should |  |  |  | Should |  | 17.6 | 4,880,000 |
 | F-01 | FR-01-07 | Maintain carbon traceability linkage | Must |  |  |  | Must |  | 13.6 | 4,080,000 |
 | F-01 | FR-01-08 | View carbon traceability record | Should |  |  |  | Should |  | 10.8 | 2,840,000 |
+| F-01 | FR-01-09 | Validate shipment PCF calculation prerequisites | Must |  |  |  | Must |  | 8.8 | 2,440,000 |
 | F-02 | FR-02-01 | Load shipment inputs for CBAM estimation | Must |  |  |  | Must |  | 10.8 | 2,840,000 |
 | F-02 | FR-02-02 | Validate CBAM calculation eligibility and inputs | Must |  |  |  | Must |  | 8.8 | 2,440,000 |
 | F-02 | FR-02-03 | Calculate verified embedded emissions | Must |  |  |  | Must |  | 6.8 | 2,040,000 |

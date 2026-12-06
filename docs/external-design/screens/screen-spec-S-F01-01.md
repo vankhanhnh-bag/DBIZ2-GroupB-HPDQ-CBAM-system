@@ -2,7 +2,7 @@
 
 > **Product:** EcoTrace — HPDQ Carbon Management & Reporting System  
 > **Status:** Draft — initial Figma frame exists; result and missing-data state frames are specified below but not yet placed on the Figma canvas.  
-> **Source of truth:** UC-04 sequence diagram, AD-UC-04, FR-01-05 in W1, Screen List and UI Conventions.
+> **Source of truth:** UC-04 sequence diagram, AD-UC-04, FR-01-05 and FR-01-09 in W1, Screen List and UI Conventions.
 
 | Field | Value |
 |---|---|
@@ -16,7 +16,7 @@
 | Sequence diagram | SD-UC-04 — shipment context from SAP S/4HANA; constituent-batch linkage and carbon intensity; logistics emissions from Hoa Phat Logistics; calculation, storage and display |
 | Mockup / Figma plugin | docs/external-design/screens/img/S-F01-01 — Default.png |
 | Inputs | Selected shipment ID; shipment/order and product/batch references (SAP S/4HANA); batch linkage and carbon intensity (EcoTrace); applicable logistics emissions (Hoa Phat Logistics). |
-| Important limitation | The exact PCF formula, unit/denominator and rounding are unspecified. Persistence traceability, the proposed (unapproved) FR-01-09 missing-data branch, and logistics/source-failure handling still need confirmation. |
+| Important limitation | The exact PCF formula, unit/denominator and rounding are unspecified. Persistence traceability, logistics/source-failure handling, and the authoritative PCF unit/denominator still need confirmation. Missing/invalid shipment PCF prerequisites are covered by FR-01-09. |
 
 ## 1. Purpose
 
@@ -67,7 +67,7 @@ Numbered: each number is the # of the element inventory in section 3. Element 8 
 |---|---|---|---|
 | Initial / no shipment selected | Page title, shipment selector, disabled Calculate PCF button, and neutral empty placeholders for shipment context, batch inputs, logistics emissions and PCF result. | User opens S-F01-01. | This is the initial Figma frame. No shipment-specific result is shown. |
 | Loading / calculating | Selected shipment remains visible; Calculate PCF is disabled; a progress indicator and concise message explain that EcoTrace is retrieving shipment, batch and logistics inputs and calculating PCF. | User selects a shipment and requests PCF; the sequence is in progress. | Transient presentation state inferred from the multi-step SD-UC-04 request. It is not a new FR or persisted PCF status. |
-| Missing required shipment/batch data | PCF result is not shown. A prominent notice identifies the missing shipment reference, batch carbon intensity or shipment-to-batch linkage; the user can correct the source data or select another shipment and retry. | AD-UC-04 decision: shipment, batch intensities and linkage are not all available. | AD-UC-04 describes the notice and uses SH-002 / B-02 as an acceptance-test example. The failure behaviour is currently linked to proposed FR-01-09, which is not yet present in W1; see section 9. |
+| Missing required shipment/batch data | PCF result is not shown. A prominent notice identifies the missing shipment reference, batch carbon intensity or shipment-to-batch linkage; the user can correct the source data or select another shipment and retry. | AD-UC-04 decision: shipment, batch intensities and linkage are not all available. | AD-UC-04 describes the notice and uses SH-002 / B-02 as an acceptance-test example. FR-01-09 (Must) requires calculation blocking and identification of missing or invalid shipment, batch-intensity or linkage inputs. |
 | Success / calculated | A success indicator labelled **Calculated**; selected shipment context; constituent batches and retrieved batch carbon intensities; applicable logistics emissions; and the shipment-level PCF result returned by the calculation. Indicate that the PCF record has been stored. | Calculation completes and the result is stored in PCF Records. | Success end state from AD-UC-04 and steps 9–12 of SD-UC-04. `Calculated` is the state named in AD-UC-04. |
 | System / network error | **Not specified for UC-04.** Do not add a detailed retry, rollback or data-retention rule until the team defines the expected behaviour. | External source or service is unavailable. | Open question; general UI message patterns in ui-conventions.md do not define this use-case-specific recovery behaviour. |
 
@@ -103,7 +103,7 @@ No additional actions such as editing the calculation, manually overriding emiss
 | SR-004 | The system obtains constituent-batch linkage and batch carbon intensities from the carbon-data / traceability records. | SD-UC-04 steps 5–6; supporting FR-01-03 and FR-01-07 |
 | SR-005 | The system retrieves applicable logistics emissions from Hoa Phat Logistics before calculating the shipment PCF. | SD-UC-04 steps 7–8 |
 | SR-006 | The calculated shipment-level PCF is stored in PCF Records and then displayed to the requester. | SD-UC-04 steps 10–12; verify the persistence criterion against W1 (see section 9). |
-| SR-007 | If shipment/batch references, batch carbon intensity or their linkage are missing, the PCF is not calculated and the user is shown a missing-data notice. | AD-UC-04 decision d1 and failure end state; currently associated with proposed FR-01-09, pending W1 confirmation. |
+| SR-007 | If shipment/batch references, batch carbon intensity or their linkage are missing, the PCF is not calculated and the user is shown a missing-data notice. | FR-01-09 (Must); AD-UC-04 decision d1 and failure end state. |
 | SR-008 | Do not display a numeric PCF value without its confirmed unit and denominator. | UI Conventions §2; confirm the unit/denominator in the PCF data contract. |
 | SR-009 | Status must be communicated with text (for example, **Calculated** or **Missing data**) and not colour alone. | UI Conventions §5 |
 
@@ -114,7 +114,7 @@ No additional actions such as editing the calculation, manually overriding emiss
 | FR-01-05 (Must) | Provides the shipment selection and result-display interface for calculating shipment-level PCF from constituent-batch carbon intensity and applicable logistics emissions. |
 | FR-01-03 (Must, supporting) | Displays the batch carbon intensity records used as inputs; the batch calculation itself is performed in the background and is not a user action on this screen. |
 | FR-01-07 (Must, supporting) | Uses the constituent-batch / shipment traceability linkage needed to identify the batches contributing to the selected shipment. Linkage maintenance is not performed on this screen. |
-| FR-01-09 (proposed; not in W1) | Missing-data notice and calculation-blocking branch in AD-UC-04. This must not be treated as a confirmed FR until added to W1 and approved. |
+| FR-01-09 (Must) | Validates shipment PCF prerequisites; blocks calculation and identifies missing or invalid shipment data, constituent-batch carbon intensity or batch-to-shipment linkage. The missing-data notice is shown on this screen. |
 
 ## 8. Responsive and accessibility notes
 
@@ -132,7 +132,7 @@ No additional actions such as editing the calculation, manually overriding emiss
 | # | Question | Blocking? | Status |
 |---|---|---|---|
 | 1 | What is the authoritative unit and denominator for the shipment-level PCF value returned by FR-01-05? | Yes, for final UI value formatting | Open. Use a neutral value placeholder until confirmed in the PCF data contract. |
-| 2 | AD-UC-04 introduces FR-01-09 for missing shipment/batch data, but FR-01-09 is not present in W1. Will the team add and approve this requirement? | Yes, for final FR traceability of the missing-data state | Open. The state is included in this design specification because it is explicitly shown in AD-UC-04, but the FR mapping remains provisional. |
+| 2 | Should the missing-data notice provide a direct link to the source record that needs correction, or only identify the missing/invalid input? | No, unless a source-record deep link is included in v1 | Open. FR-01-09 requires the system to identify the missing or invalid input; a deep-link action is not specified. |
 | 3 | What should EcoTrace do if applicable logistics emissions are missing or invalid after the logistics request? | Yes, for this failure branch | Open. SD-UC-04 includes the logistics request but does not define a failure response; AD-UC-04's current decision occurs before that request. |
 | 4 | Does FR-01-05's approved acceptance criterion explicitly require persistent storage of the calculated shipment PCF, or should storage be specified separately? | No, but required before final requirement sign-off | Open for W1 traceability. SD-UC-04 includes storing the PCF in PCF Records; the current W1 L2 wording focuses on calculation and does not explicitly state persistence. |
 | 5 | Should a network/source-system failure keep the shipment selected and allow a retry, or return the screen to its initial state? | No, unless retry behaviour is included in v1 | Open. Do not assume a recovery rule in this version. |
@@ -144,12 +144,12 @@ No additional actions such as editing the calculation, manually overriding emiss
 - [x] Screen ID, actor, feature, priority and UC-04 are aligned with the Screen List.
 - [x] Initial state is represented by the current Figma frame.
 - [x] Success state is specified from SD-UC-04 and AD-UC-04.
-- [x] Missing shipment/batch data state is specified from AD-UC-04 and marked with its unconfirmed FR mapping.
+- [x] Missing shipment/batch data state is specified from AD-UC-04 and traced to FR-01-09 (Must).
 - [x] Loading feedback is identified as a transient UI state, not a new persisted business status.
 - [x] Displayed data fields are traced to the named source systems or FRs.
 - [x] Unspecified numeric values and PCF units are not invented.
 - [ ] Result state frame added to Figma.
 - [ ] Missing-data state frame added to Figma.
 - [ ] PCF unit/denominator confirmed by the team.
-- [ ] FR-01-09 confirmed or removed/rewritten in AD-UC-04 and W1.
+- [x] FR-01-09 is included in W1 and traced from AD-UC-04 and this screen spec.
 - [ ] Storage behaviour and missing-logistics-data behaviour reconciled with the approved requirements.
