@@ -73,8 +73,8 @@
 <!-- BEGIN:control | derived - auto-generated, do not edit -->
 | Indicator | Current | Threshold | Verdict |
 |---|---|---|---|
-| Must share of in-scope effort | 76.5% | 60.0% | OVER THRESHOLD |
+| Must share of in-scope effort | 77.0% | 60.0% | OVER THRESHOLD |
 | Could share (contingency pool) | 2.2% | 20.0% | POOL TOO THIN |
-| In-scope effort vs capacity (p-h) | 395 | 240 | OVER THRESHOLD |
-| Expected cost (Must + Should) | 109,060,000 |  | The figure given to the client and used for NPV in Session 8 |
+| In-scope effort vs capacity (p-h) | 403.8 | 240 | OVER THRESHOLD |
+| Expected cost (Must + Should) | 111,500,000 |  | The figure given to the client and used for NPV in Session 8 |
 <!-- END:control -->
