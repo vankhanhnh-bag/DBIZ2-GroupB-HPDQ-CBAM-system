@@ -87,7 +87,7 @@ The user-facing selection, request, missing-data feedback and calculated-result 
 | Actor action / outcome | Screen ID |
 |---|---|
 | Select a shipment and request shipment-level PCF calculation | S-F01-01 — Shipment-level PCF Calculation |
-| Review missing shipment/batch/linkage data notice on the no-data path | S-F01-01 — Missing-data notice state (the associated FR-01-09 is proposed and not present in W1) |
+| Review missing shipment/batch/linkage data notice on the no-data path | S-F01-01 — Missing-data notice state (FR-01-09, Must) |
 | Review the calculated shipment-level PCF, batch inputs and applicable logistics emissions | S-F01-01 — Success / calculated state |
 | Provide shipment logistics emissions to EcoTrace | N/A — Hoa Phat Logistics external integration; no EcoTrace user screen is identified |
 | Sign in before opening shipment PCF (precondition only; not part of UC-04 activity) | S-F00-01 — Sign in (UC-10) |
