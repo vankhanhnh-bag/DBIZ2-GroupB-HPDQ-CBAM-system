@@ -19,6 +19,8 @@
 | Inputs | Selected order or shipment; associated product, net weight, destination market, planned departure date and verified carbon-intensity data loaded by the system |
 | Important limitation | Exact input-control details, full calculation formula presentation, scenario bounds, historical chart period, report format and share options are not fully specified. Do not invent business rules or sample business values. |
 
+**Priority clarification:** The screen is classified as Must because its core CBAM estimation and analysis workflow (FR-02-01 to FR-02-09) is mandatory. Not every element on this screen is Must. Download Report (FR-02-12) is Should, while Share (FR-02-13) is Could. These optional actions must retain their individual requirement priorities and must not be interpreted as mandatory acceptance criteria for the core screen.
+
 ## 1. Purpose
 
 **Shown when:** an authenticated and authorized Export Sales & Marketing or Procurement & Raw Materials user opens **CBAM & Carbon Cost > CBAM Estimation**, or follows the Home dashboard shortcut. The screen is also reached after S-F01-01 when shipment-level PCF has to be calculated first.
